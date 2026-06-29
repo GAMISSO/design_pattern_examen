@@ -157,6 +157,23 @@ public class WalletServiceImpl implements IWalletService {
 
         walletRepository.save(sender);
         Wallet updatedReceiver = walletRepository.save(receiver);
+
+        walletEventRepository.save(WalletEvent.builder()
+                .wallet(sender)
+                .type(examen.ism.pattern.model.TransactionType.TRANSFER_SENT)
+                .amount(request.amount())
+                .status("SUCCESS")
+                .description("Transfer to " + request.receiverPhone())
+                .build());
+
+        walletEventRepository.save(WalletEvent.builder()
+                .wallet(updatedReceiver)
+                .type(examen.ism.pattern.model.TransactionType.TRANSFER_RECEIVED)
+                .amount(request.amount())
+                .status("SUCCESS")
+                .description("Transfer from " + request.senderPhone())
+                .build());
+
         log.info("Transfer of {} from {} to {}", request.amount(), request.senderPhone(), request.receiverPhone());
 
         return WalletMapper.toResponse(updatedReceiver);
