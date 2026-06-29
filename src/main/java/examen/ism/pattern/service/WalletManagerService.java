@@ -1,18 +1,20 @@
 package examen.ism.pattern.service;
 
-import com.paymentservice.model.TransactionLog;
-import com.paymentservice.model.User;
-import com.paymentservice.model.Wallet;
-import com.paymentservice.model.WalletEvent;
-import com.paymentservice.repository.TransactionLogRepository;
-import com.paymentservice.repository.UserRepository;
-import com.paymentservice.repository.WalletEventRepository;
-import com.paymentservice.repository.WalletRepository;
-import com.stripe.Stripe;
-import com.stripe.model.Charge;
-import com.twilio.Twilio;
-import com.twilio.rest.api.v2010.account.Message;
-import com.twilio.type.PhoneNumber;
+import examen.ism.pattern.model.TransactionLog;
+import examen.ism.pattern.model.User;
+import examen.ism.pattern.model.Wallet;
+import examen.ism.pattern.model.WalletEvent;
+import examen.ism.pattern.repository.TransactionLogRepository;
+import examen.ism.pattern.repository.UserRepository;
+import examen.ism.pattern.repository.WalletEventRepository;
+import examen.ism.pattern.repository.IWalletRepository;
+// Stripe imports commented - not needed for basic wallet
+// import com.stripe.Stripe;
+// import com.stripe.model.Charge;
+// Twilio imports commented - not needed for basic wallet
+// import com.twilio.Twilio;
+// import com.twilio.rest.api.v2010.account.Message;
+// import com.twilio.type.PhoneNumber;
 import io.minio.BucketExistsArgs;
 import io.minio.MakeBucketArgs;
 import io.minio.MinioClient;
