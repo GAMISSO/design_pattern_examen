@@ -1,0 +1,22 @@
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+[ERROR] COMPILATION ERROR : 
+[ERROR] /d:/pattern/src/main/java/examen/ism/pattern/repository/TransactionLogRepository.java:[3,32] package com.paymentservice.model does not exist
+[ERROR] /d:/pattern/src/main/java/examen/ism/pattern/repository/TransactionLogRepository.java:[4,51] package org.springframework.data.mongodb.repository does not exist
+[ERROR] /d:/pattern/src/main/java/examen/ism/pattern/repository/TransactionLogRepository.java:[6,51] cannot find symbol
+  symbol: class MongoRepository
+[ERROR] /d:/pattern/src/main/java/examen/ism/pattern/repository/TransactionLogRepository.java:[6,67] cannot find symbol
+  symbol: class TransactionLog
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project pattern: Compilation failure: Compilation failure: 
+[ERROR] /d:/pattern/src/main/java/examen/ism/pattern/repository/TransactionLogRepository.java:[3,32] package com.paymentservice.model does not exist
+[ERROR] /d:/pattern/src/main/java/examen/ism/pattern/repository/TransactionLogRepository.java:[4,51] package org.springframework.data.mongodb.repository does not exist
+[ERROR] /d:/pattern/src/main/java/examen/ism/pattern/repository/TransactionLogRepository.java:[6,51] cannot find symbol
+[ERROR]   symbol: class MongoRepository
+[ERROR] /d:/pattern/src/main/java/examen/ism/pattern/repository/TransactionLogRepository.java:[6,67] cannot find symbol
+[ERROR]   symbol: class TransactionLog
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

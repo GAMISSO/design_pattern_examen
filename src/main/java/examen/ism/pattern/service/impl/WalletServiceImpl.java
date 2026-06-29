@@ -50,7 +50,7 @@ public class WalletServiceImpl implements IWalletService {
                 .code(request.code())
                 .phoneNumber(request.phoneNumber())
                 .currency(request.currency())
-                .balance(request.initialBalance() != null ? request.initialBalance() : BigDecimal.ZERO)
+                .balance(request.initialBalance())
                 .build();
 
         Wallet savedWallet = walletRepository.save(wallet);
@@ -58,7 +58,6 @@ public class WalletServiceImpl implements IWalletService {
 
         return WalletMapper.toResponse(savedWallet);
     }
-
 
     @Override
     @Transactional(readOnly = true)
@@ -80,7 +79,7 @@ public class WalletServiceImpl implements IWalletService {
     public BigDecimal getBalance(String phoneNumber) {
         Wallet wallet = walletRepository.findByPhoneNumber(phoneNumber)
                 .orElseThrow(() -> new RuntimeException("Wallet not found for phone: " + phoneNumber));
-        
+
         // Recalculer le solde à partir des événements
         return calculateBalanceFromEvents(wallet.getId());
     }
@@ -93,6 +92,15 @@ public class WalletServiceImpl implements IWalletService {
 
         wallet.setBalance(wallet.getBalance().add(request.amount()));
         Wallet updated = walletRepository.save(wallet);
+
+        walletEventRepository.save(WalletEvent.builder()
+                .wallet(updated)
+                .type(examen.ism.pattern.model.TransactionType.DEPOSIT)
+                .amount(request.amount())
+                .status("SUCCESS")
+                .description("Deposit via " + request.paymentMethod())
+                .build());
+
         log.info("Deposit of {} made on wallet {}", request.amount(), walletId);
 
         return WalletMapper.toResponse(updated);
@@ -117,6 +125,15 @@ public class WalletServiceImpl implements IWalletService {
 
         wallet.setBalance(wallet.getBalance().subtract(totalAmount));
         Wallet updated = walletRepository.save(wallet);
+
+        walletEventRepository.save(WalletEvent.builder()
+                .wallet(updated)
+                .type(examen.ism.pattern.model.TransactionType.WITHDRAW)
+                .amount(totalAmount)
+                .status("SUCCESS")
+                .description("Withdrawal of " + request.amount() + " with fees " + fees)
+                .build());
+
         log.info("Withdrawal of {} (fees: {}) from wallet {}", request.amount(), fees, wallet.getPhoneNumber());
 
         return WalletMapper.toResponse(updated);
@@ -127,7 +144,7 @@ public class WalletServiceImpl implements IWalletService {
     public WalletResponse transfer(TransferRequest request) {
         Wallet sender = walletRepository.findByPhoneNumber(request.senderPhone())
                 .orElseThrow(() -> new RuntimeException("Sender wallet not found"));
-        
+
         Wallet receiver = walletRepository.findByPhoneNumber(request.receiverPhone())
                 .orElseThrow(() -> new RuntimeException("Receiver wallet not found"));
 
@@ -167,7 +184,7 @@ public class WalletServiceImpl implements IWalletService {
     public WalletResponse payInvoices(String phoneNumber, String serviceName, List<String> factureReferences) {
         Wallet wallet = walletRepository.findByPhoneNumber(phoneNumber)
                 .orElseThrow(() -> new RuntimeException("Wallet not found"));
-        
+
         // TODO: Implémenter le paiement des factures spécifiques
         log.info("Paying {} invoices for {} service on wallet {}", factureReferences.size(), serviceName, phoneNumber);
 
@@ -183,13 +200,13 @@ public class WalletServiceImpl implements IWalletService {
         return walletEventRepository.findByWalletIdOrderByCreatedAtDesc(wallet.getId())
                 .stream()
                 .map(event -> new TransactionResponse(
-                        event.getId(),
-                        event.getType().toString(),
-                        event.getAmount(),
-                        event.getStatus(),
-                        event.getDescription(),
-                        event.getCreatedAt()
-                ))
+                event.getId(),
+                event.getType().toString(),
+                event.getAmount(),
+                event.getStatus(),
+                event.getDescription(),
+                event.getCreatedAt()
+        ))
                 .toList();
     }
 
@@ -198,33 +215,24 @@ public class WalletServiceImpl implements IWalletService {
         walletSeeder.seed(numWallets, eventsPerWallet);
     }
 
+    @Override
     public BigDecimal calculateBalanceFromEvents(Long walletId) {
         BigDecimal balance = BigDecimal.ZERO;
         List<WalletEvent> events = walletEventRepository.findByWalletIdOrderByCreatedAtAsc(walletId);
-        
+
         // Recalcule le solde à partir de tous les événements
         // Event Sourcing Pattern: Replay tous les événements pour calculer le solde courant
         for (WalletEvent event : events) {
             switch (event.getType()) {
-                // Crédit : dépôt initial, dépôt, transfert reçu
-                case WALLET_CREATED:
-                case DEPOSIT:
-                case TRANSFER_RECEIVED:
+                case WALLET_CREATED, DEPOSIT, TRANSFER_RECEIVED ->
                     balance = balance.add(event.getAmount());
-                    break;
-                // Débit : retrait, transfert envoyé, paiement
-                case WITHDRAW:
-                case TRANSFER_SENT:
-                case PAYMENT:
+                case WITHDRAW, TRANSFER_SENT, PAYMENT ->
                     balance = balance.subtract(event.getAmount());
-                    break;
-                // Remboursement
-                case PAYMENT_REFUND:
+                case PAYMENT_REFUND ->
                     balance = balance.add(event.getAmount());
-                    break;
             }
         }
-        
+
         return balance.max(BigDecimal.ZERO);
     }
 }
