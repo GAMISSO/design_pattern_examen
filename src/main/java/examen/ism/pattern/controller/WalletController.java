@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.*;
 
 import examen.ism.pattern.dto.*;
 import examen.ism.pattern.service.IWalletService;
-import examen.ism.pattern.controller.ApiResponse;
 
 import java.math.BigDecimal;
 import java.util.List;

@@ -46,17 +46,17 @@ public interface IWalletService {
     /**
      * Effectue un transfert entre deux portefeuilles.
      */
-    void transfer(TransferRequest request);
+    WalletResponse transfer(TransferRequest request);
 
     /**
      * Paie une facture du mois en cours via le payment-service externe.
      */
-    void payInvoice(PaymentRequest request);
+    WalletResponse payInvoice(PaymentRequest request);
 
     /**
      * Paie plusieurs factures spécifiques via le payment-service externe.
      */
-    void payInvoices(String phoneNumber, String serviceName, List<String> factureReferences);
+    WalletResponse payInvoices(String phoneNumber, String serviceName, List<String> factureReferences);
 
     /**
      * Récupère l'historique de toutes les transactions d'un portefeuille (Event Stream).

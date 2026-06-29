@@ -123,7 +123,6 @@ public class WalletSeeder {
             // Créer les événements de transaction (dépôts, retraits, transferts, paiements)
             for (int j = 0; j < eventsPerWallet - 1; j++) {
                 String[] types = {"DEPOSIT", "WITHDRAW", "TRANSFER_SENT", "TRANSFER_RECEIVED", "PAYMENT"};
-                String[] statuses = {"SUCCESS", "FAILED"};
 
                 String type = types[RANDOM.nextInt(types.length)];
                 String status = RANDOM.nextInt(100) < 90 ? "SUCCESS" : "FAILED"; // 90% success, 10% failures
