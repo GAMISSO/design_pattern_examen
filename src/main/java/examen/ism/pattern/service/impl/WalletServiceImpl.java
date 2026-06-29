@@ -191,11 +191,20 @@ public class WalletServiceImpl implements IWalletService {
 
         wallet.setBalance(wallet.getBalance().subtract(request.amount()));
         Wallet updated = walletRepository.save(wallet);
+
+        WalletEvent paymentEvent = new WalletEvent();
+        paymentEvent.setWallet(updated);
+        paymentEvent.setType(examen.ism.pattern.model.TransactionType.PAYMENT);
+        paymentEvent.setAmount(request.amount());
+        paymentEvent.setStatus("SUCCESS");
+        paymentEvent.setDescription("Payment for service " + request.serviceName());
+        walletEventRepository.save(paymentEvent);
+
         log.info("Payment of {} for {} service on wallet {}", request.amount(), request.serviceName(), wallet.getPhoneNumber());
 
         return WalletMapper.toResponse(updated);
     }
-
+    
     @Override
     @Transactional
     public WalletResponse payInvoices(String phoneNumber, String serviceName, List<String> factureReferences) {
