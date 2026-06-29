@@ -216,14 +216,7 @@ public class WalletServiceImpl implements IWalletService {
 
         return walletEventRepository.findByWalletIdOrderByCreatedAtDesc(wallet.getId())
                 .stream()
-                .map(event -> new TransactionResponse(
-                event.getId(),
-                event.getType().toString(),
-                event.getAmount(),
-                event.getStatus(),
-                event.getDescription(),
-                event.getCreatedAt()
-        ))
+                .map(WalletMapper::toTransactionResponse)
                 .toList();
     }
 
