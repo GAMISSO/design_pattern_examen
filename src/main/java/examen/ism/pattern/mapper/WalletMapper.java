@@ -6,13 +6,15 @@ import examen.ism.pattern.model.Wallet;
 import examen.ism.pattern.model.WalletEvent;
 
 public final class WalletMapper {
-    private WalletMapper() {}
+
+    private WalletMapper() {
+    }
 
     public static WalletResponse toResponse(Wallet wallet) {
         return new WalletResponse(
                 wallet.getId(),
                 wallet.getCode(),
-                wallet.getPhoneNumber(),
+                wallet.getOwner() != null ? wallet.getOwner().getPhoneNumber() : null,
                 wallet.getCurrency(),
                 wallet.getBalance(),
                 wallet.getCreatedAt()
@@ -22,10 +24,10 @@ public final class WalletMapper {
     public static TransactionResponse toTransactionResponse(WalletEvent event) {
         return new TransactionResponse(
                 event.getId(),
-                event.getType().name(),
+                event.getEventType(),
                 event.getAmount(),
                 event.getStatus(),
-                event.getDescription(),
+                event.getMetadata(),
                 event.getCreatedAt()
         );
     }

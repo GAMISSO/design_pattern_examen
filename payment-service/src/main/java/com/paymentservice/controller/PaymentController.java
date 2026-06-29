@@ -2,7 +2,6 @@ package com.paymentservice.controller;
 
 import com.paymentservice.repository.FactureIsmRepository;
 import com.paymentservice.repository.FactureWoyafalRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,11 +19,16 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/factures")
-@RequiredArgsConstructor
 public class PaymentController {
 
     private final FactureIsmRepository factureIsmRepository;
     private final FactureWoyafalRepository factureWoyafalRepository;
+
+    public PaymentController(FactureIsmRepository factureIsmRepository,
+            FactureWoyafalRepository factureWoyafalRepository) {
+        this.factureIsmRepository = factureIsmRepository;
+        this.factureWoyafalRepository = factureWoyafalRepository;
+    }
 
     @GetMapping("/current")
     public ResponseEntity<List<Map<String, Object>>> getCurrentInvoices(
