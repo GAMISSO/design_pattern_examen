@@ -40,9 +40,9 @@ public class WalletSeeder {
             seedWalletEvents(numWallets, eventsPerWallet);
 
             long duration = System.currentTimeMillis() - startTime;
-            log.info("✅ Database seeding completed in {} ms", duration);
+            log.info(" Database seeding completed in {} ms", duration);
         } catch (Exception e) {
-            log.error("❌ Error during seeding: ", e);
+            log.error(" Error during seeding: ", e);
             throw new RuntimeException("Seeding failed", e);
         }
     }
@@ -66,7 +66,7 @@ public class WalletSeeder {
         if (!batch.isEmpty()) {
             executeBatch(sql, batch);
         }
-        log.info("✓ Users created: {}", numWallets);
+        log.info("Users created: {}", numWallets);
     }
 
     private void seedWallets(int numWallets) {
@@ -98,7 +98,7 @@ public class WalletSeeder {
         if (!batch.isEmpty()) {
             executeBatch(sql, batch);
         }
-        log.info("✓ Wallets created: {}", numWallets);
+        log.info(" Wallets created: {}", numWallets);
     }
 
     private void seedWalletEvents(int numWallets, int eventsPerWallet) {
@@ -147,7 +147,7 @@ public class WalletSeeder {
         if (!batch.isEmpty()) {
             executeBatch(sql, batch);
         }
-        log.info("✓ Wallet events created: {}", eventCount);
+        log.info(" Wallet events created: {}", eventCount);
     }
 
     private void executeBatch(String sql, List<Object[]> batch) {
